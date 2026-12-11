@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Continuous: Newsroom Practice · Spotlight 7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                        card: '#FFFFFF',
+                        lavender: {
+                            light: '#F3E8FF',
+                            DEFAULT: '#A855F7',
+                            dark: '#7E22CE'
+                        },
+                        sky: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0369A1'
+                        },
+                        peach: {
+                            light: '#FFEDD5',
+                            DEFAULT: '#F97316',
+                            dark: '#C2410C'
+                        },
+                        mint: {
+                            light: '#DCFCE7',
+                            DEFAULT: '#22C55E',
+                            dark: '#15803D'
+                        },
+                        lemon: {
+                            light: '#FEF9C3',
+                            DEFAULT: '#EAB308',
+                            dark: '#A16207'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .smooth-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tile-pop {
+            animation: popIn 0.18s ease-out;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16 selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- Top Sticky Status & Progress Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-peach-light text-peach-dark border border-orange-200">
+                    <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                    ON AIR · Spotlight 7 (4a)
+                </span>
+                <span class="hidden sm:inline text-sm font-semibold text-slate-600">Distance Lesson</span>
+            </div>
+
+            <div class="flex items-center gap-4 ml-auto">
+                <div class="flex items-center gap-2 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200">
+                    <span class="text-xs font-medium text-slate-500">Баллы:</span>
+                    <span id="live-score" class="text-sm font-extrabold text-sky-dark">0 / 24</span>
+                </div>
+                <div class="w-24 sm:w-32 bg-slate-200 rounded-full h-2.5 overflow-hidden" title="Прогресс выполнения">
+                    <div id="progress-bar" class="bg-gradient-to-r from-sky-400 to-emerald-400 h-full rounded-full smooth-transition" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
+
+        <!-- Hero Card & Student Name Input -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <div class="inline-block px-3 py-1 rounded-xl bg-sky-light text-sky-dark text-xs font-bold uppercase tracking-wider">
+                        Module 4a · News Stories
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Past Continuous: Newsroom Practice
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-xl">
+                        Выполни 5 заданий редакции новостей, чтобы отработать <strong>утвердительные (+), отрицательные (–) и вопросительные (?)</strong> предложения. В конце нажми <strong>«Проверить все задания»</strong> и скопируй отчёт для учителя.
+                    </p>
+                </div>
+
+                <div class="w-full md:w-72 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-2 shrink-0">
+                    <label for="student-name" class="block text-xs font-bold uppercase tracking-wide text-slate-500">
+                        Твои данные для отчёта
+                    </label>
+                    <input
+                        type="text"
+                        id="student-name"
+                        placeholder="Имя, фамилия и класс (7А)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 smooth-transition"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Collapsible Color-Coded Formula Cheat Sheet -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <button
+                type="button"
+                id="toggle-formula-btn"
+                onclick="toggleFormula()"
+                class="w-full px-6 py-4 flex items-center justify-between text-left bg-gradient-to-r from-purple-50/80 via-sky-50/80 to-amber-50/80 hover:from-purple-100/70 hover:to-amber-100/70 smooth-transition"
+            >
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-lg">💡</span>
+                    <div>
+                        <h2 class="font-bold text-slate-800 text-base sm:text-lg">Памятка-формула (Past Continuous)</h2>
+                        <p class="text-xs text-slate-500">Нажми, чтобы открыть или спрятать подсказку со схемой</p>
+                    </div>
+                </div>
+                <span id="formula-chevron" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">
+                    Скрыть ▲
+                </span>
+            </button>
+
+            <div id="formula-content" class="p-6 border-t border-slate-100 space-y-5">
+                <!-- Affirmative Blocks -->
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Утверждение (+) — цветные блоки</div>
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                        <div class="px-4 py-2.5 rounded-2xl bg-lavender-light border border-purple-200 text-purple-900">
+                            <div class="text-xs font-extrabold uppercase">1. Кто / Что</div>
+                            <div class="text-xs sm:text-sm font-medium">I, he, she, it / we, you, they</div>
+                        </div>
+                        <span class="font-extrabold text-slate-400 text-lg">+</span>
+                        <div class="px-4 py-2.5 rounded-2xl bg-peach-light border border-orange-200 text-orange-900">
+                            <div class="text-xs font-extrabold uppercase">2. Помощник</div>
+                            <div class="text-xs sm:text-sm font-bold">WAS <span class="font-normal">(ед.ч.)</span> / WERE <span class="font-normal">(мн.ч. + you)</span></div>
+                        </div>
+                        <span class="font-extrabold text-slate-400 text-lg">+</span>
+                        <div class="px-4 py-2.5 rounded-2xl bg-mint-light border border-emerald-200 text-emerald-900">
+                            <div class="text-xs font-extrabold uppercase">3. Действие</div>
+                            <div class="text-xs sm:text-sm font-bold">VERB + ing <span class="font-normal">(film<b>ing</b>, runn<b>ing</b>)</span></div>
+                        </div>
+                        <span class="font-extrabold text-slate-400 text-lg">+</span>
+                        <div class="px-4 py-2.5 rounded-2xl bg-lemon-light border border-amber-200 text-amber-900">
+                            <div class="text-xs font-extrabold uppercase">4. Когда?</div>
+                            <div class="text-xs sm:text-sm font-medium">at 6 p.m. / yesterday / while</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Negative & Question Quick Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                    <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200/80">
+                        <span class="inline-block px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold mb-1">Отрицание (–)</span>
+                        <p class="text-sm text-slate-700 font-medium">
+                            Используй <strong class="text-rose-700">wasn't</strong> (was not) или <strong class="text-rose-700">weren't</strong> (were not) + <strong>V-ing</strong>:
+                            <br><span class="text-slate-500 italic text-xs">She wasn't listening to the radio. / They weren't sleeping.</span>
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200/80">
+                        <span class="inline-block px-2 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold mb-1">Вопрос (?) и краткий ответ</span>
+                        <p class="text-sm text-slate-700 font-medium">
+                            Вынеси <strong class="text-sky-700">Was / Were</strong> перед подлежащим (после Wh-слова):
+                            <br><span class="text-slate-500 italic text-xs">Were they watching TV? — Yes, they were. / What was he filming?</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASK 1: Quick Choice (was / were / wasn't / weren't) -->
+        <section id="task1-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-lavender-light text-lavender-dark text-xs font-extrabold">ЗАДАНИЕ 1</span>
+                        <span class="text-xs font-semibold text-slate-400">6 баллов</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Быстрый выбор: (+), (–) и (?)</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">Нажми на подходящую форму глагола в каждом предложении.</p>
+                </div>
+                <span id="task1-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+                    0 / 6
+                </span>
+            </div>
+
+            <div id="task1-list" class="space-y-3.5">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <button
+                    type="button"
+                    onclick="checkTask1()"
+                    class="px-5 py-2.5 rounded-2xl bg-lavender text-white font-bold text-sm hover:bg-lavender-dark active:scale-[0.99] shadow-sm smooth-transition"
+                >
+                    Проверить задание 1
+                </button>
+                <span id="task1-feedback" class="text-sm font-semibold text-slate-600"></span>
+            </div>
+        </section>
+
+        <!-- TASK 2: Sentence Builder (Word Order Tiles) -->
+        <section id="task2-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-sky-light text-sky-dark text-xs font-extrabold">ЗАДАНИЕ 2</span>
+                        <span class="text-xs font-semibold text-slate-400">5 баллов</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Собери репортаж из блоков (+, –, ?)</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">Нажимай на слова внизу, чтобы собрать утверждения, отрицания и вопросы по порядку. Чтобы убрать слово, нажми на него в строке ответа.</p>
+                </div>
+                <span id="task2-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+                    0 / 5
+                </span>
+            </div>
+
+            <div id="task2-list" class="space-y-5">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <button
+                    type="button"
+                    onclick="checkTask2()"
+                    class="px-5 py-2.5 rounded-2xl bg-sky text-white font-bold text-sm hover:bg-sky-dark active:scale-[0.99] shadow-sm smooth-transition"
+                >
+                    Проверить задание 2
+                </button>
+                <span id="task2-feedback" class="text-sm font-semibold text-slate-600"></span>
+            </div>
+        </section>
+
+        <!-- TASK 3: Fake News Corrector (Negatives) -->
+        <section id="task3-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">ЗАДАНИЕ 3 · ОТРИЦАНИЯ (–)</span>
+                        <span class="text-xs font-semibold text-slate-400">4 балла</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Антифейк: опровергни ложную новость</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">
+                        В эфир попали фейки! Исправь каждое предложение, вписав <strong>отрицательную форму Past Continuous</strong> (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">wasn't / weren't + V-ing</code>). Принимаются как краткие (<code class="text-xs">wasn't</code>), так и полные (<code class="text-xs">was not</code>) формы.
+                    </p>
+                </div>
+                <span id="task3-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+                    0 / 4
+                </span>
+            </div>
+
+            <div id="task3-list" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <button
+                    type="button"
+                    onclick="checkTask3()"
+                    class="px-5 py-2.5 rounded-2xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 active:scale-[0.99] shadow-sm smooth-transition"
+                >
+                    Проверить задание 3
+                </button>
+                <span id="task3-feedback" class="text-sm font-semibold text-slate-600"></span>
+            </div>
+        </section>
+
+        <!-- TASK 4: Press Conference (Questions) -->
+        <section id="task4-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">ЗАДАНИЕ 4 · ВОПРОСЫ (?)</span>
+                        <span class="text-xs font-semibold text-slate-400">4 балла</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Пресс-конференция: задай вопрос репортёру</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">
+                        Прочитай ответ очевидца и составь <strong>полный вопрос в Past Continuous</strong> по подсказке в скобках. Не забудь поставить <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">Was / Were</code> перед подлежащим!
+                    </p>
+                </div>
+                <span id="task4-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+                    0 / 4
+                </span>
+            </div>
+
+            <div id="task4-list" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <button
+                    type="button"
+                    onclick="checkTask4()"
+                    class="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 active:scale-[0.99] shadow-sm smooth-transition"
+                >
+                    Проверить задание 4
+                </button>
+                <span id="task4-feedback" class="text-sm font-semibold text-slate-600"></span>
+            </div>
+        </section>
+
+        <!-- TASK 5: Sentence Halves & Short Answers Matching -->
+        <section id="task5-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-mint-light text-mint-dark text-xs font-extrabold">ЗАДАНИЕ 5</span>
+                        <span class="text-xs font-semibold text-slate-400">5 баллов</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Соедини реплики и краткие ответы</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">
+                        Сначала выбери <strong>начало / вопрос</strong> слева (1–5), а затем подходящее <strong>продолжение / краткий ответ</strong> справа. Чтобы отменить пару, нажми на левую карточку ещё раз.
+                    </p>
+                </div>
+                <span id="task5-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+                    0 / 5
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Left Column -->
+                <div class="space-y-2.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">1. Начало / Вопрос</div>
+                    <div id="task5-left" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="space-y-2.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">2. Продолжение / Ответ</div>
+                    <div id="task5-right" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <button
+                    type="button"
+                    onclick="checkTask5()"
+                    class="px-5 py-2.5 rounded-2xl bg-mint text-white font-bold text-sm hover:bg-mint-dark active:scale-[0.99] shadow-sm smooth-transition"
+                >
+                    Проверить задание 5
+                </button>
+                <span id="task5-feedback" class="text-sm font-semibold text-slate-600"></span>
+            </div>
+        </section>
+
+        <!-- Final Control & Summary Report Panel -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Итоги урока</h2>
+                    <p class="text-sm text-slate-600">Проверь все 5 заданий сразу и скопируй результат для отправки учителю.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button
+                        type="button"
+                        onclick="resetAll()"
+                        class="px-4 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 active:scale-[0.99] smooth-transition"
+                    >
+                        Сбросить всё
+                    </button>
+                    <button
+                        type="button"
+                        onclick="checkAllTasks()"
+                        class="px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-md smooth-transition"
+                    >
+                        Проверить все задания
+                    </button>
+                </div>
+            </div>
+
+            <!-- Final Summary Card (Revealed on Check All) -->
+            <div id="final-summary-card" class="hidden rounded-2xl bg-gradient-to-br from-sky-50 via-purple-50 to-emerald-50 p-6 border border-slate-200/90 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span id="grade-badge" class="inline-block px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-white border border-slate-200 text-slate-800 mb-2">
+                            Рекомендуемая оценка: 5
+                        </span>
+                        <h3 id="summary-headline" class="text-2xl font-extrabold text-slate-900">
+                            Отличный эфир! 24 из 24 баллов (100%)
+                        </h3>
+                        <p id="summary-comment" class="text-sm text-slate-600 mt-1">
+                            Ты уверенно строишь утвердительные, отрицательные и вопросительные предложения в Past Continuous.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Breakdown Pills -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div class="bg-white/90 rounded-xl p-3 border border-slate-200/70">
+                        <div class="text-xs text-slate-500 font-medium">1. Быстрый выбор (+/–/?)</div>
+                        <div id="sum-t1" class="text-base font-extrabold text-slate-800">0 / 6</div>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-3 border border-slate-200/70">
+                        <div class="text-xs text-slate-500 font-medium">2. Сборка предложений</div>
+                        <div id="sum-t2" class="text-base font-extrabold text-slate-800">0 / 5</div>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-3 border border-slate-200/70">
+                        <div class="text-xs text-slate-500 font-medium">3. Антифейк: отрицания (–)</div>
+                        <div id="sum-t3" class="text-base font-extrabold text-slate-800">0 / 4</div>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-3 border border-slate-200/70">
+                        <div class="text-xs text-slate-500 font-medium">4. Пресс-конференция (?)</div>
+                        <div id="sum-t4" class="text-base font-extrabold text-slate-800">0 / 4</div>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-3 border border-slate-200/70">
+                        <div class="text-xs text-slate-500 font-medium">5. Реплики и ответы</div>
+                        <div id="sum-t5" class="text-base font-extrabold text-slate-800">0 / 5</div>
+                    </div>
+                </div>
+
+                <!-- Formspree Direct Email Submission & Fallback Copy -->
+                <div class="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-xs text-slate-500">
+                        Результат автоматически уйдёт на почту учителя. Не забудь указать <strong>Имя, фамилию и класс</strong> вверху страницы!
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button
+                            type="button"
+                            onclick="copyReportToClipboard()"
+                            class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-white text-slate-700 border border-slate-300 font-bold text-sm hover:bg-slate-50 active:scale-[0.99] smooth-transition"
+                        >
+                            <span>📋 Скопировать текст</span>
+                        </button>
+                        <button
+                            type="button"
+                            id="send-email-btn"
+                            onclick="sendReportToTeacher()"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 active:scale-[0.99] shadow-sm smooth-transition"
+                        >
+                            <span>✉️ Отправить учителю на почту</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="email-status-box" class="hidden rounded-xl p-3.5 text-sm font-semibold"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden textarea for safe clipboard fallback & Toast Message -->
+    <textarea id="clipboard-helper" class="fixed -left-full top-0 opacity-0 pointer-events-none" aria-hidden="true"></textarea>
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-lg text-sm font-semibold smooth-transition">
+        Результат скопирован! Вставь его в чат учителю.
+    </div>
+
+    <script>
+        /* =========================================================
+           DATA & STATE CONFIGURATION
+           ========================================================= */
+
+        // Ссылка вашей формы из Formspree для автоматической отправки ответов учителю
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/mkjbjooq";
+
+        // Task 1: Quick Choice (6 points: +, -, ?)
+        const task1Data = [
+            {
+                id: 0,
+                before: "Yesterday at 6 p.m., the reporter",
+                options: ["was", "were"],
+                after: "filming a live story.",
+                answer: "was",
+                hint: "Подлежащее «the reporter» (он/она — ед.ч.), поэтому нужен глагол was."
+            },
+            {
+                id: 1,
+                before: "The heavy rain",
+                options: ["wasn't", "weren't"],
+                after: "stopping at 5 p.m., so people stayed inside.",
+                answer: "wasn't",
+                hint: "«The heavy rain» (дождь — неисчисляемое, ед.ч.) → отрицание wasn't."
+            },
+            {
+                id: 2,
+                before: "",
+                options: ["Was", "Were"],
+                after: "you watching the news on TV last night?",
+                answer: "Were",
+                hint: "В вопросе с местоимением «you» всегда используется форма Were."
+            },
+            {
+                id: 3,
+                before: "My classmates",
+                options: ["wasn't", "weren't"],
+                after: "reading newspapers during the break — they were talking.",
+                answer: "weren't",
+                hint: "«My classmates» (одноклассники — мн.ч.) → отрицание weren't."
+            },
+            {
+                id: 4,
+                before: "What",
+                options: ["was", "were"],
+                after: "the cameraman filming in the park?",
+                answer: "was",
+                hint: "В вопросе подлежащее «the cameraman» (ед.ч.), поэтому ставим was."
+            },
+            {
+                id: 5,
+                before: "Why",
+                options: ["was", "were"],
+                after: "those teenagers running down the street?",
+                answer: "were",
+                hint: "«Those teenagers» (эти подростки — мн.ч.) → were."
+            }
+        ];
+
+        // Task 2: Sentence Builder (5 points: 1 +, 2 -, 2 ?)
+        const task2Data = [
+            {
+                id: 0,
+                label: "1. Утверждение (+)",
+                words: ["The journalist", "was", "writing", "an article", "at 7 p.m."],
+                shuffled: ["an article", "was", "at 7 p.m.", "The journalist", "writing"]
+            },
+            {
+                id: 1,
+                label: "2. Отрицание (–) · ед.ч.",
+                words: ["She", "wasn't", "listening", "to the radio", "at 8 o'clock."],
+                shuffled: ["to the radio", "wasn't", "at 8 o'clock.", "She", "listening"]
+            },
+            {
+                id: 2,
+                label: "3. Отрицание (–) · мн.ч.",
+                words: ["They", "weren't", "watching", "the weather report", "yesterday."],
+                shuffled: ["yesterday.", "watching", "They", "the weather report", "weren't"]
+            },
+            {
+                id: 3,
+                label: "4. Общий вопрос (?)",
+                words: ["Was", "the cameraman", "filming", "the storm", "at 5 p.m.?"],
+                shuffled: ["filming", "Was", "at 5 p.m.?", "the cameraman", "the storm"]
+            },
+            {
+                id: 4,
+                label: "5. Специальный вопрос (?)",
+                words: ["What", "were", "you", "doing", "when", "I", "called?"],
+                shuffled: ["doing", "you", "What", "called?", "were", "I", "when"]
+            }
+        ];
+
+        // Task 3: Fake News Corrector — Negatives (4 points)
+        const task3Data = [
+            {
+                id: 0,
+                fake: "Fake #1: The reporter was sleeping during the live show.",
+                before: "No! The reporter",
+                prompt: "(not / sleep)",
+                after: "— he was talking to the guests.",
+                valid: ["wasn't sleeping", "was not sleeping"],
+                display: "wasn't sleeping",
+                rule: "The reporter (ед.ч.) → wasn't (was not) + sleeping"
+            },
+            {
+                id: 1,
+                fake: "Fake #2: People were swimming in the river during the snowstorm.",
+                before: "No! People",
+                prompt: "(not / swim)",
+                after: "— they were staying at home.",
+                valid: ["weren't swimming", "were not swimming"],
+                display: "weren't swimming",
+                rule: "People (мн.ч.) → weren't (were not) + swimming (удваиваем m)"
+            },
+            {
+                id: 2,
+                fake: "Fake #3: I was playing video games at 9 p.m. yesterday.",
+                before: "No! I",
+                prompt: "(not / play)",
+                after: "video games — I was doing my homework.",
+                valid: ["wasn't playing", "was not playing"],
+                display: "wasn't playing",
+                rule: "С местоимением I в отрицании используется wasn't (was not) + playing"
+            },
+            {
+                id: 3,
+                fake: "Fake #4: The editors were eating pizza in the studio.",
+                before: "No! The editors",
+                prompt: "(not / eat)",
+                after: "pizza — they were checking the headlines.",
+                valid: ["weren't eating", "were not eating"],
+                display: "weren't eating",
+                rule: "The editors (мн.ч.) → weren't (were not) + eating"
+            }
+        ];
+
+        // Task 4: Press Conference — Questions (4 points)
+        const task4Data = [
+            {
+                id: 0,
+                answerClue: "Ответ: «Yes, the cameraman was filming the festival.»",
+                prompt: "Составь общий вопрос (the cameraman / film / the festival):",
+                placeholder: "Was the cameraman...",
+                valid: ["was the cameraman filming the festival"],
+                display: "Was the cameraman filming the festival?",
+                rule: "Выносим Was на 1-е место: Was + the cameraman + filming the festival?"
+            },
+            {
+                id: 1,
+                answerClue: "Ответ: «No, the students weren't reading magazines.»",
+                prompt: "Составь общий вопрос (the students / read / magazines):",
+                placeholder: "Were the students...",
+                valid: ["were the students reading magazines"],
+                display: "Were the students reading magazines?",
+                rule: "Подлежащее мн.ч. → ставим Were на 1-е место: Were + the students + reading magazines?"
+            },
+            {
+                id: 2,
+                answerClue: "Ответ: «He was interviewing a famous actor at 6 p.m.»",
+                prompt: "Задай вопрос со словом Who (Who / he / interview / at 6 p.m.):",
+                placeholder: "Who was...",
+                valid: ["who was he interviewing at 6 pm", "who was he interviewing at 6 p m"],
+                display: "Who was he interviewing at 6 p.m.?",
+                rule: "После вопросительного слова Who ставим вспомогательный глагол was: Who was he interviewing at 6 p.m.?"
+            },
+            {
+                id: 3,
+                answerClue: "Ответ: «They were waiting for the bus near the TV studio.»",
+                prompt: "Задай вопрос со словом Where (Where / they / wait / for the bus):",
+                placeholder: "Where were...",
+                valid: ["where were they waiting for the bus"],
+                display: "Where were they waiting for the bus?",
+                rule: "После Where ставим were (подлежащее they): Where were they waiting for the bus?"
+            }
+        ];
+
+        // Task 5: News Editor — Fill in the blanks (6 points)
+        const task5Answers = [
+            { valid: ["was blowing"], display: "was blowing", rule: "a strong wind (ед.ч.) + blow + ing" },
+            { valid: ["were running"], display: "were running", rule: "people (мн.ч.) + run → удваиваем n: running" },
+            { valid: ["wasn't holding", "was not holding"], display: "wasn't holding", rule: "a young woman (ед.ч.) + отрицание wasn't + holding" },
+            { valid: ["was taking"], display: "was taking", rule: "she (ед.ч.) + take → убираем немую -e: taking" },
+            { valid: ["weren't resting", "were not resting"], display: "weren't resting", rule: "two police officers (мн.ч.) + отрицание weren't + resting" },
+            { valid: ["was lying"], display: "was lying", rule: "nobody (ед.ч.) + lie → меняем -ie на -y: lying" }
+        ];
+
+        // Task 5: Sentence Halves & Short Answers Matching (5 points)
+        const task5Pairs = [
+            { id: 0, left: "1. Was the journalist writing a report?", right: "Yes, she was." },
+            { id: 1, left: "2. Were they watching the news at 8 p.m.?", right: "No, they weren't." },
+            { id: 2, left: "3. I was reading an online article", right: "when my phone suddenly rang." },
+            { id: 3, left: "4. While the presenter was speaking,", right: "the cameraman was filming the crowd." },
+            { id: 4, left: "5. What was Tom doing yesterday evening?", right: "He was listening to a podcast." }
+        ];
+
+        // Color badges for connected pairs in Task 5
+        const pairColors = [
+            { bg: "bg-purple-100", border: "border-purple-400", text: "text-purple-900", badge: "A" },
+            { bg: "bg-sky-100", border: "border-sky-400", text: "text-sky-900", badge: "B" },
+            { bg: "bg-amber-100", border: "border-amber-400", text: "text-amber-900", badge: "C" },
+            { bg: "bg-emerald-100", border: "border-emerald-400", text: "text-emerald-900", badge: "D" },
+            { bg: "bg-rose-100", border: "border-rose-400", text: "text-rose-900", badge: "E" }
+        ];
+
+        // Global Student State
+        let state = {
+            t1Selected: Array(6).fill(null),
+            t2Built: task2Data.map(() => []),
+            t5RightOrder: [2, 4, 0, 1, 3], // Deterministic shuffled order of right halves
+            t5SelectedLeft: null,
+            t5Matches: {}, // leftId -> rightId
+            scores: { t1: 0, t2: 0, t3: 0, t4: 0, t5: 0 },
+            checked: { t1: false, t2: false, t3: false, t4: false, t5: false }
+        };
+
+        /* =========================================================
+           INITIALIZATION & RENDERING
+           ========================================================= */
+
+        function initApp() {
+            renderTask1();
+            renderTask2();
+            renderTask3();
+            renderTask4();
+            renderTask5();
+            updateGlobalHeader();
+        }
+
+        // Toggle Formula Cheat Sheet
+        function toggleFormula() {
+            const content = document.getElementById("formula-content");
+            const chevron = document.getElementById("formula-chevron");
+            const isHidden = content.classList.contains("hidden");
+            if (isHidden) {
+                content.classList.remove("hidden");
+                chevron.textContent = "Скрыть ▲";
+            } else {
+                content.classList.add("hidden");
+                chevron.textContent = "Показать ▼";
+            }
+        }
+
+        /* ---------------- TASK 1 RENDER ---------------- */
+        function renderTask1() {
+            const container = document.getElementById("task1-list");
+            container.innerHTML = "";
+
+            task1Data.forEach((item, idx) => {
+                const chosen = state.t1Selected[idx];
+                const isChecked = state.checked.t1;
+                const isCorrect = chosen === item.answer;
+
+                let rowBorder = "border-slate-200 bg-slate-50/60";
+                if (isChecked) {
+                    rowBorder = isCorrect
+                        ? "border-emerald-300 bg-emerald-50/60"
+                        : "border-rose-300 bg-rose-50/60";
+                }
+
+                const buttonsHtml = item.options.map(opt => {
+                    const isSelected = chosen === opt;
+                    let btnClass = "px-3.5 py-1.5 rounded-xl font-bold text-sm border-2 smooth-transition ";
+
+                    if (!isChecked) {
+                        btnClass += isSelected
+                            ? "bg-lavender text-white border-lavender shadow-sm"
+                            : "bg-white text-slate-700 border-slate-300 hover:border-lavender";
+                    } else {
+                        if (opt === item.answer) {
+                            btnClass += "bg-emerald-500 text-white border-emerald-500";
+                        } else if (isSelected && opt !== item.answer) {
+                            btnClass += "bg-rose-500 text-white border-rose-500 line-through";
+                        } else {
+                            btnClass += "bg-white/70 text-slate-400 border-slate-200";
+                        }
+                    }
+
+                    const safeOpt = opt.replace(/'/g, "\\'");
+                    return `<button type="button" onclick="selectTask1(${idx}, '${safeOpt}')" class="${btnClass}">${opt}</button>`;
+                }).join("");
+
+                const hintHtml = (isChecked && !isCorrect)
+                    ? `<div class="mt-2 text-xs font-medium text-rose-700 flex items-center gap-1.5">
+                         <span>💡</span><span>${item.hint}</span>
+                       </div>`
+                    : "";
+
+                const row = document.createElement("div");
+                row.className = `p-4 rounded-2xl border ${rowBorder} smooth-transition`;
+                row.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg text-slate-800">
+                        <span class="text-xs font-extrabold text-slate-400 mr-1">${idx + 1}.</span>
+                        ${item.before ? `<span>${item.before}</span>` : ""}
+                        <span class="inline-flex items-center gap-1.5 mx-1">${buttonsHtml}</span>
+                        <span>${item.after}</span>
+                    </div>
+                    ${hintHtml}
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function selectTask1(idx, option) {
+            state.t1Selected[idx] = option;
+            state.checked.t1 = false;
+            renderTask1();
+        }
+
+        function checkTask1() {
+            let score = 0;
+            task1Data.forEach((item, idx) => {
+                if (state.t1Selected[idx] === item.answer) score++;
+            });
+            state.scores.t1 = score;
+            state.checked.t1 = true;
+
+            document.getElementById("task1-badge").textContent = `${score} / 6`;
+            document.getElementById("task1-feedback").textContent =
+                score === 6 ? "Отлично! Все глаголы выбраны верно!" : `Верно: ${score} из 6. Посмотри подсказки в красных карточках.`;
+
+            renderTask1();
+            updateGlobalHeader();
+        }
+
+        /* ---------------- TASK 2 RENDER ---------------- */
+        function renderTask2() {
+            const container = document.getElementById("task2-list");
+            container.innerHTML = "";
+
+            task2Data.forEach((item, sIdx) => {
+                const builtIndices = state.t2Built[sIdx];
+                const isChecked = state.checked.t2;
+                const userSentence = builtIndices.map(wIdx => item.shuffled[wIdx]).join(" ");
+                const targetSentence = item.words.join(" ");
+                const isCorrect = userSentence === targetSentence;
+
+                let zoneStyle = "border-dashed border-slate-300 bg-slate-50";
+                if (isChecked) {
+                    zoneStyle = isCorrect
+                        ? "border-solid border-emerald-400 bg-emerald-50/70"
+                        : "border-solid border-rose-400 bg-rose-50/70";
+                }
+
+                // Built chips (click to remove)
+                const builtHtml = builtIndices.length === 0
+                    ? `<span class="text-xs sm:text-sm text-slate-400 italic py-1.5">Нажимай на слова ниже, чтобы собрать предложение...</span>`
+                    : builtIndices.map((wIdx, pos) => `
+                        <button
+                            type="button"
+                            onclick="removeWordTask2(${sIdx}, ${pos})"
+                            class="tile-pop px-3 py-1.5 rounded-xl bg-sky-600 text-white font-semibold text-sm shadow-sm hover:bg-sky-700 active:scale-95 smooth-transition"
+                        >
+                            ${item.shuffled[wIdx]}
+                        </button>
+                    `).join("");
+
+                // Word bank chips
+                const bankHtml = item.shuffled.map((word, wIdx) => {
+                    const isUsed = builtIndices.includes(wIdx);
+                    if (isUsed) {
+                        return `<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-300 font-semibold text-sm border border-slate-200 select-none">${word}</span>`;
+                    }
+                    return `
+                        <button
+                            type="button"
+                            onclick="addWordTask2(${sIdx}, ${wIdx})"
+                            class="px-3 py-1.5 rounded-xl bg-white text-slate-800 font-semibold text-sm border-2 border-slate-200 hover:border-sky-400 hover:bg-sky-50 active:scale-95 smooth-transition"
+                        >
+                            ${word}
+                        </button>
+                    `;
+                }).join("");
+
+                const answerReveal = (isChecked && !isCorrect)
+                    ? `<div class="mt-2 text-xs font-semibold text-rose-700">
+                         Правильный порядок: <span class="underline">${targetSentence}</span>
+                       </div>`
+                    : "";
+
+                const block = document.createElement("div");
+                block.className = "p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white space-y-3";
+                block.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wide text-sky-dark">${item.label}</span>
+                        ${builtIndices.length > 0 ? `<button type="button" onclick="clearSentenceTask2(${sIdx})" class="text-xs font-semibold text-slate-400 hover:text-slate-700">Очистить</button>` : ""}
+                    </div>
+                    <div class="min-h-[52px] p-2.5 rounded-2xl border-2 ${zoneStyle} flex flex-wrap items-center gap-2 smooth-transition">
+                        ${builtHtml}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                        ${bankHtml}
+                    </div>
+                    ${answerReveal}
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        function addWordTask2(sIdx, wIdx) {
+            if (!state.t2Built[sIdx].includes(wIdx)) {
+                state.t2Built[sIdx].push(wIdx);
+                state.checked.t2 = false;
+                renderTask2();
+            }
+        }
+
+        function removeWordTask2(sIdx, pos) {
+            state.t2Built[sIdx].splice(pos, 1);
+            state.checked.t2 = false;
+            renderTask2();
+        }
+
+        function clearSentenceTask2(sIdx) {
+            state.t2Built[sIdx] = [];
+            state.checked.t2 = false;
+            renderTask2();
+        }
+
+        function checkTask2() {
+            let score = 0;
+            task2Data.forEach((item, sIdx) => {
+                const userSentence = state.t2Built[sIdx].map(wIdx => item.shuffled[wIdx]).join(" ");
+                if (userSentence === item.words.join(" ")) score++;
+            });
+            state.scores.t2 = score;
+            state.checked.t2 = true;
+
+            document.getElementById("task2-badge").textContent = `${score} / 5`;
+            document.getElementById("task2-feedback").textContent =
+                score === 5 ? "Супер! Все 5 предложений собраны без единой ошибки!" : `Собрано верно: ${score} из 5.`;
+
+            renderTask2();
+            updateGlobalHeader();
+        }
+
+        /* ---------------- TASK 3 RENDER & CHECK (NEGATIVES) ---------------- */
+        function renderTask3() {
+            const container = document.getElementById("task3-list");
+            container.innerHTML = "";
+
+            task3Data.forEach((item, idx) => {
+                const block = document.createElement("div");
+                block.id = `t3-card-${idx}`;
+                block.className = "p-4 sm:p-5 rounded-2xl border border-slate-200 bg-rose-50/30 space-y-2.5 smooth-transition";
+                block.innerHTML = `
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">
+                        <span>📰</span><span>${item.fake}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg text-slate-800">
+                        <span>${item.before}</span>
+                        <input
+                            type="text"
+                            id="t3-input-${idx}"
+                            autocomplete="off"
+                            placeholder="wasn't / weren't + V-ing"
+                            class="w-48 sm:w-56 px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-300 text-sm sm:text-base font-semibold text-slate-900 focus:outline-none focus:border-rose-500 smooth-transition"
+                        >
+                        <span class="text-xs font-bold text-rose-700">${item.prompt}</span>
+                        <span>${item.after}</span>
+                    </div>
+                    <div id="t3-hint-${idx}" class="hidden text-xs font-medium text-rose-700 pt-1"></div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        function normalizeAnswer(str) {
+            return str
+                .trim()
+                .toLowerCase()
+                .replace(/[’‘]/g, "'")
+                .replace(/\s+/g, " ");
+        }
+
+        function checkTask3() {
+            let score = 0;
+
+            task3Data.forEach((item, idx) => {
+                const input = document.getElementById(`t3-input-${idx}`);
+                const card = document.getElementById(`t3-card-${idx}`);
+                const hintEl = document.getElementById(`t3-hint-${idx}`);
+                const val = normalizeAnswer(input.value);
+                const isCorrect = item.valid.includes(val);
+
+                input.classList.remove("border-slate-300", "border-emerald-500", "bg-emerald-50", "text-emerald-900", "border-rose-500", "bg-rose-50", "text-rose-900");
+                card.classList.remove("border-slate-200", "bg-rose-50/30", "border-emerald-300", "bg-emerald-50/50", "border-rose-300", "bg-rose-50/70");
+
+                if (isCorrect) {
+                    score++;
+                    input.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900");
+                    card.classList.add("border-emerald-300", "bg-emerald-50/50");
+                    hintEl.classList.add("hidden");
+                } else {
+                    input.classList.add("border-rose-500", "bg-rose-50", "text-rose-900");
+                    card.classList.add("border-rose-300", "bg-rose-50/70");
+                    hintEl.innerHTML = `💡 Правильно: <strong class="text-emerald-700">${item.display}</strong> (${item.rule})`;
+                    hintEl.classList.remove("hidden");
+                }
+            });
+
+            state.scores.t3 = score;
+            state.checked.t3 = true;
+
+            document.getElementById("task3-badge").textContent = `${score} / 4`;
+            document.getElementById("task3-feedback").textContent =
+                score === 4 ? "Отлично! Все фейки опровергнуты!" : `Верно: ${score} из 4.`;
+
+            updateGlobalHeader();
+        }
+
+        /* ---------------- TASK 4 RENDER & CHECK (QUESTIONS) ---------------- */
+        function renderTask4() {
+            const container = document.getElementById("task4-list");
+            container.innerHTML = "";
+
+            task4Data.forEach((item, idx) => {
+                const block = document.createElement("div");
+                block.id = `t4-card-${idx}`;
+                block.className = "p-4 sm:p-5 rounded-2xl border border-slate-200 bg-indigo-50/30 space-y-2.5 smooth-transition";
+                block.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">
+                            <span>🎙️</span><span>${item.answerClue}</span>
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">${item.prompt}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input
+                            type="text"
+                            id="t4-input-${idx}"
+                            autocomplete="off"
+                            placeholder="${item.placeholder}"
+                            class="w-full px-4 py-2 rounded-xl bg-white border-2 border-slate-300 text-sm sm:text-base font-semibold text-slate-900 focus:outline-none focus:border-indigo-500 smooth-transition"
+                        >
+                        <span class="text-lg font-extrabold text-indigo-500">?</span>
+                    </div>
+                    <div id="t4-hint-${idx}" class="hidden text-xs font-medium text-rose-700 pt-0.5"></div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        function normalizeQuestion(str) {
+            return str
+                .trim()
+                .toLowerCase()
+                .replace(/[’‘]/g, "'")
+                .replace(/[?.!,]/g, "")
+                .replace(/\s+/g, " ");
+        }
+
+        function checkTask4() {
+            let score = 0;
+
+            task4Data.forEach((item, idx) => {
+                const input = document.getElementById(`t4-input-${idx}`);
+                const card = document.getElementById(`t4-card-${idx}`);
+                const hintEl = document.getElementById(`t4-hint-${idx}`);
+                const val = normalizeQuestion(input.value);
+                const isCorrect = item.valid.includes(val);
+
+                input.classList.remove("border-slate-300", "border-emerald-500", "bg-emerald-50", "text-emerald-900", "border-rose-500", "bg-rose-50", "text-rose-900");
+                card.classList.remove("border-slate-200", "bg-indigo-50/30", "border-emerald-300", "bg-emerald-50/50", "border-rose-300", "bg-rose-50/70");
+
+                if (isCorrect) {
+                    score++;
+                    input.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900");
+                    card.classList.add("border-emerald-300", "bg-emerald-50/50");
+                    hintEl.classList.add("hidden");
+                } else {
+                    input.classList.add("border-rose-500", "bg-rose-50", "text-rose-900");
+                    card.classList.add("border-rose-300", "bg-rose-50/70");
+                    hintEl.innerHTML = `💡 Правильный вопрос: <strong class="text-emerald-700">${item.display}</strong> (${item.rule})`;
+                    hintEl.classList.remove("hidden");
+                }
+            });
+
+            state.scores.t4 = score;
+            state.checked.t4 = true;
+
+            document.getElementById("task4-badge").textContent = `${score} / 4`;
+            document.getElementById("task4-feedback").textContent =
+                score === 4 ? "Супер! Все вопросы для пресс-конференции готовы!" : `Верно: ${score} из 4.`;
+
+            updateGlobalHeader();
+        }
+
+        /* ---------------- TASK 5 RENDER & MATCHING ---------------- */
+        function renderTask5() {
+            const leftContainer = document.getElementById("task5-left");
+            const rightContainer = document.getElementById("task5-right");
+            leftContainer.innerHTML = "";
+            rightContainer.innerHTML = "";
+
+            const isChecked = state.checked.t5;
+
+            // Render Left Column
+            task5Pairs.forEach((pair) => {
+                const leftId = pair.id;
+                const isActive = state.t5SelectedLeft === leftId;
+                const matchedRightId = state.t5Matches[leftId];
+                const hasMatch = matchedRightId !== undefined;
+                const colorObj = pairColors[leftId];
+
+                let cardClass = "w-full text-left p-3.5 rounded-2xl border-2 font-semibold text-sm sm:text-base flex items-center justify-between gap-2 smooth-transition ";
+
+                if (isChecked && hasMatch) {
+                    const isPairCorrect = matchedRightId === leftId;
+                    cardClass += isPairCorrect
+                        ? "bg-emerald-50 border-emerald-500 text-emerald-900"
+                        : "bg-rose-50 border-rose-500 text-rose-900";
+                } else if (isActive) {
+                    cardClass += "bg-slate-900 border-slate-900 text-white shadow-md scale-[1.01]";
+                } else if (hasMatch) {
+                    cardClass += `${colorObj.bg} ${colorObj.border} ${colorObj.text}`;
+                } else {
+                    cardClass += "bg-white border-slate-200 text-slate-800 hover:border-slate-400";
+                }
+
+                let badgeHtml = "";
+                if (hasMatch) {
+                    if (isChecked) {
+                        badgeHtml = matchedRightId === leftId
+                            ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">✓ ${colorObj.badge}</span>`
+                            : `<span class="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold">✗ ${colorObj.badge}</span>`;
+                    } else {
+                        badgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-white/80 text-slate-800 text-xs font-extrabold border border-slate-300">${colorObj.badge}</span>`;
+                    }
+                } else if (isActive) {
+                    badgeHtml = `<span class="text-xs font-bold text-amber-300">Выбрано →</span>`;
+                }
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = cardClass;
+                btn.onclick = () => handleLeftClickTask5(leftId);
+                btn.innerHTML = `<span>${pair.left}</span>${badgeHtml}`;
+                leftContainer.appendChild(btn);
+            });
+
+            // Render Right Column (Shuffled)
+            state.t5RightOrder.forEach((rightId) => {
+                const pair = task5Pairs[rightId];
+                const matchedLeftEntry = Object.entries(state.t5Matches).find(([, rId]) => rId === rightId);
+                const matchedLeftId = matchedLeftEntry ? Number(matchedLeftEntry[0]) : undefined;
+                const hasMatch = matchedLeftId !== undefined;
+                const colorObj = hasMatch ? pairColors[matchedLeftId] : null;
+
+                let cardClass = "w-full text-left p-3.5 rounded-2xl border-2 font-semibold text-sm sm:text-base flex items-center justify-between gap-2 smooth-transition ";
+
+                if (isChecked && hasMatch) {
+                    const isPairCorrect = matchedLeftId === rightId;
+                    cardClass += isPairCorrect
+                        ? "bg-emerald-50 border-emerald-500 text-emerald-900"
+                        : "bg-rose-50 border-rose-500 text-rose-900";
+                } else if (hasMatch) {
+                    cardClass += `${colorObj.bg} ${colorObj.border} ${colorObj.text}`;
+                } else if (state.t5SelectedLeft !== null) {
+                    cardClass += "bg-sky-50/50 border-sky-300 text-slate-800 hover:bg-sky-100/70";
+                } else {
+                    cardClass += "bg-white border-slate-200 text-slate-800 hover:border-slate-400";
+                }
+
+                let badgeHtml = "";
+                if (hasMatch) {
+                    badgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-white/80 text-slate-800 text-xs font-extrabold border border-slate-300">${colorObj.badge}</span>`;
+                }
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = cardClass;
+                btn.onclick = () => handleRightClickTask5(rightId);
+                btn.innerHTML = `<span>${pair.right}</span>${badgeHtml}`;
+                rightContainer.appendChild(btn);
+            });
+        }
+
+        function handleLeftClickTask5(leftId) {
+            state.checked.t5 = false;
+            if (state.t5SelectedLeft === null && state.t5Matches[leftId] !== undefined) {
+                delete state.t5Matches[leftId];
+                renderTask5();
+                return;
+            }
+            state.t5SelectedLeft = (state.t5SelectedLeft === leftId) ? null : leftId;
+            renderTask5();
+        }
+
+        function handleRightClickTask5(rightId) {
+            state.checked.t5 = false;
+            if (state.t5SelectedLeft === null) {
+                const existingLeft = Object.keys(state.t5Matches).find(k => state.t5Matches[k] === rightId);
+                if (existingLeft !== undefined) {
+                    delete state.t5Matches[existingLeft];
+                    renderTask5();
+                }
+                return;
+            }
+
+            Object.keys(state.t5Matches).forEach(k => {
+                if (state.t5Matches[k] === rightId) {
+                    delete state.t5Matches[k];
+                }
+            });
+
+            state.t5Matches[state.t5SelectedLeft] = rightId;
+            state.t5SelectedLeft = null;
+            renderTask5();
+        }
+
+        function checkTask5() {
+            let score = 0;
+            task5Pairs.forEach((pair) => {
+                if (state.t5Matches[pair.id] === pair.id) score++;
+            });
+            state.scores.t5 = score;
+            state.checked.t5 = true;
+            state.t5SelectedLeft = null;
+
+            document.getElementById("task5-badge").textContent = `${score} / 5`;
+            document.getElementById("task5-feedback").textContent =
+                score === 5 ? "Идеально! Все 5 пар соединены правильно!" : `Верных пар: ${score} из 5.`;
+
+            renderTask5();
+            updateGlobalHeader();
+        }
+
+        /* =========================================================
+           GLOBAL CHECK, SCORE & CLIPBOARD REPORT
+           ========================================================= */
+
+        function updateGlobalHeader() {
+            const total = state.scores.t1 + state.scores.t2 + state.scores.t3 + state.scores.t4 + state.scores.t5;
+            const max = 24;
+            const pct = Math.round((total / max) * 100);
+
+            document.getElementById("live-score").textContent = `${total} / ${max}`;
+            document.getElementById("progress-bar").style.width = `${pct}%`;
+        }
+
+        function checkAllTasks() {
+            checkTask1();
+            checkTask2();
+            checkTask3();
+            checkTask4();
+            checkTask5();
+
+            const total = state.scores.t1 + state.scores.t2 + state.scores.t3 + state.scores.t4 + state.scores.t5;
+            const max = 24;
+            const pct = Math.round((total / max) * 100);
+
+            let grade = "3";
+            let comment = "Повтори памятку-формулу вверху страницы и попробуй исправить ошибки в заданиях.";
+            if (pct >= 85) {
+                grade = "5";
+                comment = "Отличный эфир! Ты уверенно строишь утвердительные, отрицательные и вопросительные предложения в Past Continuous.";
+            } else if (pct >= 65) {
+                grade = "4";
+                comment = "Хороший результат! Обрати внимание на порядок слов в вопросах и отрицаниях.";
+            }
+
+            document.getElementById("grade-badge").textContent = `Рекомендуемая оценка: ${grade}`;
+            document.getElementById("summary-headline").textContent = `Итоговый результат: ${total} из ${max} баллов (${pct}%)`;
+            document.getElementById("summary-comment").textContent = comment;
+
+            document.getElementById("sum-t1").textContent = `${state.scores.t1} / 6`;
+            document.getElementById("sum-t2").textContent = `${state.scores.t2} / 5`;
+            document.getElementById("sum-t3").textContent = `${state.scores.t3} / 4`;
+            document.getElementById("sum-t4").textContent = `${state.scores.t4} / 4`;
+            document.getElementById("sum-t5").textContent = `${state.scores.t5} / 5`;
+
+            const summaryCard = document.getElementById("final-summary-card");
+            summaryCard.classList.remove("hidden");
+            summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function resetAll() {
+            state.t1Selected = Array(6).fill(null);
+            state.t2Built = task2Data.map(() => []);
+            state.t5SelectedLeft = null;
+            state.t5Matches = {};
+            state.scores = { t1: 0, t2: 0, t3: 0, t4: 0, t5: 0 };
+            state.checked = { t1: false, t2: false, t3: false, t4: false, t5: false };
+
+            // Reset Badges & Feedback
+            document.getElementById("task1-badge").textContent = "0 / 6";
+            document.getElementById("task2-badge").textContent = "0 / 5";
+            document.getElementById("task3-badge").textContent = "0 / 4";
+            document.getElementById("task4-badge").textContent = "0 / 4";
+            document.getElementById("task5-badge").textContent = "0 / 5";
+
+            document.getElementById("task1-feedback").textContent = "";
+            document.getElementById("task2-feedback").textContent = "";
+            document.getElementById("task3-feedback").textContent = "";
+            document.getElementById("task4-feedback").textContent = "";
+            document.getElementById("task5-feedback").textContent = "";
+
+            document.getElementById("final-summary-card").classList.add("hidden");
+            const emailStatus = document.getElementById("email-status-box");
+            emailStatus.classList.add("hidden");
+            emailStatus.textContent = "";
+
+            const sendBtn = document.getElementById("send-email-btn");
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = "<span>✉️ Отправить учителю на почту</span>";
+
+            renderTask1();
+            renderTask2();
+            renderTask3();
+            renderTask4();
+            renderTask5();
+            updateGlobalHeader();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function buildDetailedReport() {
+            const rawName = document.getElementById("student-name").value.trim();
+            const studentName = rawName || "Ученик 7 класса (имя не указано)";
+            const total = state.scores.t1 + state.scores.t2 + state.scores.t3 + state.scores.t4 + state.scores.t5;
+            const pct = Math.round((total / 24) * 100);
+            const grade = pct >= 85 ? "5" : (pct >= 65 ? "4" : "3");
+
+            // Собираем ответы ученика из заданий 3 и 4, чтобы учитель видел живой текст
+            const t3Responses = task3Data.map((item, idx) => {
+                const val = document.getElementById(`t3-input-${idx}`).value.trim() || "—";
+                return `  3.${idx + 1}: ${val} (эталон: ${item.display})`;
+            }).join("\n");
+
+            const t4Responses = task4Data.map((item, idx) => {
+                const val = document.getElementById(`t4-input-${idx}`).value.trim() || "—";
+                return `  4.${idx + 1}: ${val} (эталон: ${item.display})`;
+            }).join("\n");
+
+            return {
+                studentName,
+                total,
+                pct,
+                grade,
+                summaryText: [
+                    `📰 Spotlight 7 · Module 4a (Past Continuous: +, –, ?)`,
+                    `👤 Ученик: ${studentName}`,
+                    `🏆 Общий балл: ${total} / 24 (${pct}%) · Оценка: ${grade}`,
+                    `• 1. Быстрый выбор (+/–/?): ${state.scores.t1}/6`,
+                    `• 2. Сборка предложений: ${state.scores.t2}/5`,
+                    `• 3. Антифейк: отрицания (–): ${state.scores.t3}/4`,
+                    `• 4. Пресс-конференция (?): ${state.scores.t4}/4`,
+                    `• 5. Реплики и ответы: ${state.scores.t5}/5`,
+                    ``,
+                    `✍️ Ответы ученика в Задании 3 (Отрицания):`,
+                    t3Responses,
+                    ``,
+                    `🎙️ Ответы ученика в Задании 4 (Вопросы):`,
+                    t4Responses
+                ].join("\n")
+            };
+        }
+
+        async function sendReportToTeacher() {
+            const nameInput = document.getElementById("student-name");
+            const rawName = nameInput.value.trim();
+            const statusBox = document.getElementById("email-status-box");
+            const sendBtn = document.getElementById("send-email-btn");
+
+            // Проверяем, вписал ли ученик фамилию и имя
+            if (!rawName) {
+                nameInput.focus();
+                nameInput.classList.add("ring-2", "ring-rose-500", "border-rose-500");
+                showToast("Сначала впиши своё имя, фамилию и класс в самом верху страницы!");
+                nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+            nameInput.classList.remove("ring-2", "ring-rose-500", "border-rose-500");
+
+            // Проверка, заменил ли учитель заглушку YOUR_FORM_ID
+            if (FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
+                statusBox.className = "rounded-xl p-3.5 text-sm font-semibold bg-amber-100 text-amber-900 border border-amber-300";
+                statusBox.innerHTML = "⚠️ Ссылка Formspree ещё не настроена. Вставьте свой ID формы в переменную <code>FORMSPREE_ENDPOINT</code> в коде файла, а пока можно нажать «Скопировать текст».";
+                statusBox.classList.remove("hidden");
+                return;
+            }
+
+            const report = buildDetailedReport();
+
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = "<span>⏳ Отправляем...</span>";
+            statusBox.classList.add("hidden");
+
+            try {
+                const response = await fetch(FORMSPREE_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        _subject: `Spotlight 7 (4a): ${report.studentName} — ${report.total}/24 (${report.pct}%)`,
+                        Ученик: report.studentName,
+                        Итоговый_балл: `${report.total} из 24 (${report.pct}%)`,
+                        Рекомендуемая_оценка: report.grade,
+                        Подробный_отчёт: report.summaryText
+                    })
+                });
+
+                if (response.ok) {
+                    sendBtn.innerHTML = "<span>✅ Отправлено!</span>";
+                    statusBox.className = "rounded-xl p-3.5 text-sm font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300";
+                    statusBox.textContent = `Готово! Результат (${report.total} из 24 баллов) успешно отправлен на почту учителя.`;
+                    statusBox.classList.remove("hidden");
+                    showToast("Работа успешно отправлена учителю!");
+                } else {
+                    throw new Error("Server error");
+                }
+            } catch (error) {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = "<span>✉️ Повторить отправку</span>";
+                statusBox.className = "rounded-xl p-3.5 text-sm font-semibold bg-rose-100 text-rose-900 border border-rose-300";
+                statusBox.textContent = "Не удалось отправить письмо автоматически (проверь интернет). Нажми «Скопировать текст» и отправь результат учителю в мессенджер.";
+                statusBox.classList.remove("hidden");
+            }
+        }
+
+        function copyReportToClipboard() {
+            const report = buildDetailedReport();
+
+            const helper = document.getElementById("clipboard-helper");
+            helper.value = report.summaryText;
+            helper.select();
+            helper.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand("copy");
+                showToast("Результат скопирован! Вставь его в чат учителю.");
+            } catch (err) {
+                showToast("Не удалось скопировать автоматически — выдели текст вручную.");
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3200);
+        }
+
+        // Start app on load
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
